@@ -1,0 +1,46 @@
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: hw5
+      POSTGRES_USER: hw5
+      POSTGRES_PASSWORD: hw5
+    ports:
+      - "5433:5432"
+    volumes:
+      - hw6_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hw5 -d hw5"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - hw6_network
+
+  app:
+    build: ./back
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      POSTGRES_DB: hw5
+      POSTGRES_USER: hw5
+      POSTGRES_PASSWORD: hw5
+      POSTGRES_HOST: db
+      POSTGRES_PORT: 5432
+      DJANGO_ALLOWED_HOSTS: 127.0.0.1,localhost
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./back:/app
+    command: sh -c "python manage.py migrate && python manage.py runserver 0.0.0.0:8000"
+    networks:
+      - hw6_network
+
+volumes:
+  hw6_pgdata:
+
+networks:
+  hw6_network:
