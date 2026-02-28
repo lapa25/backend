@@ -4,3 +4,4 @@ back/.venv/
 *.pyc
 .DS_Store
 __MACOSX/
+.idea/
