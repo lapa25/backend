@@ -1,8 +1,8 @@
-# HW6
+# HW6-7
 
 ## Описание
 
-В рамках домашней работы реализованы:
+В рамках домашней работы 6 реализованы:
 
 * CRUD API для моделей `Post` и `Comment`
 * data migration с тестовыми данными
@@ -14,13 +14,24 @@
 * Dockerfile для backend
 * `docker-compose.yml` для запуска backend и PostgreSQL
 
+В рамках домашней работы 7 реализованы:
+
+* JWT авторизация
+* права доступа:
+  - анонимный пользователь может только читать
+  - авторизованный пользователь может создавать посты и комментарии
+  - изменять и удалять объект может только его автор
+  - лайкать могут только авторизованные пользователи
+- тесты на все ручки
+- запуск проекта через Docker Compose
+
 ---
 
 ## Структура проекта
 
 * `back/` — Django backend
 * `storage/` — файлы из предыдущего дз
-* `docker-compose.yml` — основной запуск проекта для HW6
+* `docker-compose.yml` — основной запуск проекта для HW
 
 ---
 
@@ -130,6 +141,13 @@ docker compose exec app python manage.py createsuperuser
 
 ## Реализованные endpoints
 
+### Auth
+
+* `POST /api/auth/register/`
+* `POST /api/auth/login/`
+* `POST /api/auth/refresh/`
+* `GET /api/auth/me/`
+
 ### Posts
 
 * `GET /api/posts/`
@@ -138,6 +156,10 @@ docker compose exec app python manage.py createsuperuser
 * `PUT /api/posts/{id}/`
 * `PATCH /api/posts/{id}/`
 * `DELETE /api/posts/{id}/`
+* `GET /api/posts/{id}/stats/`
+* `GET /api/posts/popular/`
+* `POST /api/posts/{id}/like/`
+* `DELETE /api/posts/{id}/unlike/`
 
 ### Comments
 
@@ -147,12 +169,8 @@ docker compose exec app python manage.py createsuperuser
 * `PUT /api/comments/{id}/`
 * `PATCH /api/comments/{id}/`
 * `DELETE /api/comments/{id}/`
-
-### Custom endpoints
-
-* `GET /api/posts/{id}/stats/`
-* `GET /api/posts/popular/`
-
+* `POST /api/comments/{id}/like/`
+* `DELETE /api/comments/{id}/unlike/`
 ---
 
 ## Мок-данные

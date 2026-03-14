@@ -1,10 +1,4 @@
-.PHONY: venv install run-db stop-db migrate makemigrations superuser run test shell
-
-run-db:
-	cd storage && docker compose up -d
-
-stop-db:
-	cd storage && docker compose down
+.PHONY: install makemigrations migrate superuser run shell test up down test-docker
 
 install:
 	cd back && pip install -r requirements.txt
@@ -26,3 +20,12 @@ shell:
 
 test:
 	cd back && python manage.py test
+
+up:
+	docker compose up --build
+
+down:
+	docker compose down
+
+test-docker:
+	docker compose exec app python manage.py test

@@ -9,14 +9,14 @@ services:
     ports:
       - "5433:5432"
     volumes:
-      - hw6_pgdata:/var/lib/postgresql/data
+      - comments_pgdata:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U hw5 -d hw5"]
       interval: 5s
       timeout: 5s
       retries: 10
     networks:
-      - hw6_network
+      - comments_network
 
   app:
     build: ./back
@@ -37,10 +37,10 @@ services:
       - ./back:/app
     command: sh -c "python manage.py migrate && python manage.py runserver 0.0.0.0:8000"
     networks:
-      - hw6_network
+      - comments_network
 
 volumes:
-  hw6_pgdata:
+  comments_pgdata:
 
 networks:
-  hw6_network:
+  comments_network:
