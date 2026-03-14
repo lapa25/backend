@@ -1,0 +1,16 @@
+services:
+  db:
+    build: .
+    container_name: hw5_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-hw5}
+      POSTGRES_USER: ${POSTGRES_USER:-hw5}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-hw5}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - hw5_pgdata:/var/lib/postgresql/data
+
+volumes:
+  hw5_pgdata:
